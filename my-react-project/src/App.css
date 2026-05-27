@@ -1,0 +1,22 @@
+.authTabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.authTab {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.authTab[data-active='true'] {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
