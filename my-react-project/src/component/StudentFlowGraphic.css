@@ -1,0 +1,293 @@
+.flowPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 40px;
+  background: radial-gradient(circle at 10% 10%, rgba(170, 59, 255, 0.08), transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.08), transparent 45%),
+              rgba(15, 11, 26, 0.03);
+  border-right: 1px solid rgba(170, 59, 255, 0.06);
+  box-sizing: border-box;
+}
+
+.flowHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flowLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.logoGlow {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  filter: blur(20px);
+  opacity: 0.35;
+  border-radius: 50%;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  filter: drop-shadow(0 2px 8px rgba(170, 59, 255, 0.4));
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.logoText {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--text-h);
+  background: linear-gradient(135deg, var(--text-h) 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.flowTagline {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text);
+  opacity: 0.85;
+  line-height: 1.4;
+  max-width: 320px;
+}
+
+.flowGraphicWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.flowSvg {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  overflow: visible;
+}
+
+.flowPath {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPath 3.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.flowPathPulse {
+  animation: flowPulse 25s linear infinite;
+}
+
+/* Pulsing rings around nodes */
+.pulsingRing {
+  transform-origin: center;
+  animation: ringPulse 2.5s ease-out infinite;
+}
+
+.flowNode .nodeBg {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.flowNode:hover .nodeBg {
+  r: 27px;
+  stroke-width: 3px;
+  fill: #faf9f6;
+  filter: drop-shadow(0 8px 16px rgba(170, 59, 255, 0.18));
+}
+
+.flowNode .nodeIcon {
+  transition: all 0.3s ease;
+}
+
+.flowNode:hover .nodeIcon {
+  transform: translate(11px, 11px) scale(1.1) translate(-11px, -11px);
+}
+
+/* Details card displaying dynamic hover descriptions */
+.flowDetailsCard {
+  width: 100%;
+  max-width: 350px;
+  min-height: 105px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(170, 59, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px -10px rgba(15, 11, 26, 0.04);
+  transition: all 0.3s ease;
+}
+
+.detailInner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailInner.active {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  animation: cardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.detailBadge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.detailTitle {
+  margin: 4px 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.detailDesc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.detailInner.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  gap: 12px;
+  padding: 8px;
+}
+
+.pulseDots {
+  display: flex;
+  gap: 6px;
+}
+
+.pulseDots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: dotBlink 1.4s infinite both;
+}
+
+.pulseDots .dot:nth-child(2) { animation-delay: 0.2s; }
+.pulseDots .dot:nth-child(3) { animation-delay: 0.4s; }
+.pulseDots .dot:nth-child(4) { animation-delay: 0.6s; }
+
+.placeholderText {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text);
+  opacity: 0.7;
+  max-width: 260px;
+  line-height: 1.4;
+}
+
+/* Animations */
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flowPulse {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(5deg); }
+}
+
+/* Responsive constraints */
+@media (max-width: 1024px) {
+  .flowPanel {
+    border-right: none;
+    border-bottom: 1px solid rgba(170, 59, 255, 0.08);
+    padding: 24px;
+    height: auto;
+  }
+  
+  .flowHeader {
+    align-items: center;
+    text-align: center;
+  }
+
+  .flowTagline {
+    max-width: 100%;
+  }
+
+  .flowGraphicWrapper {
+    margin: 15px 0 0;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .flowSvg {
+    max-width: 300px;
+  }
+
+  .flowDetailsCard {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flowGraphicWrapper {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

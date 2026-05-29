@@ -868,7 +868,7 @@ export default function TestCenter({ subject, userBestScores, onSaveScore, onClo
       <main className="learningPage testViewPage">
         <div className="learningShell">
           <header className="learningTopBar">
-            <button className="learningBackButton" type="button" onClick={() => setView(false)}>
+            <button className="learningBackButton" type="button" onClick={() => setIsPracticeMode(false)}>
               ← Back to Main Menu
             </button>
             <span className="learningHeaderTitle">Infinite Practice Mode • {subject}</span>

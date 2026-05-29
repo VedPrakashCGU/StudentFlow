@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Dashboard from './Dashboard'
 import Login from './Login'
 import Signup from './Signup'
+import StudentFlowGraphic from './component/StudentFlowGraphic'
 import './App.css'
 
 function App() {
@@ -39,32 +40,39 @@ function App() {
   }
 
   return (
-    <>
-      <div className="authTabs">
-        <button
-          className="authTab"
-          type="button"
-          onClick={() => setMode('login')}
-          data-active={mode === 'login'}
-        >
-          Login
-        </button>
-        <button
-          className="authTab"
-          type="button"
-          onClick={() => setMode('signup')}
-          data-active={mode === 'signup'}
-        >
-          Sign up
-        </button>
+    <div className="authContainer">
+      <div className="authGraphicsPanel">
+        <StudentFlowGraphic />
       </div>
+      <div className="authFormPanel">
+        <div className="authFormWrapper">
+          <div className="authTabs">
+            <button
+              className="authTab"
+              type="button"
+              onClick={() => setMode('login')}
+              data-active={mode === 'login'}
+            >
+              Sign in
+            </button>
+            <button
+              className="authTab"
+              type="button"
+              onClick={() => setMode('signup')}
+              data-active={mode === 'signup'}
+            >
+              Create Account
+            </button>
+          </div>
 
-      {mode === 'login' ? (
-        <Login onAuthSuccess={setStudent} />
-      ) : (
-        <Signup onAuthSuccess={setStudent} onNavigateLogin={() => setMode('login')} />
-      )}
-    </>
+          {mode === 'login' ? (
+            <Login onAuthSuccess={setStudent} />
+          ) : (
+            <Signup onAuthSuccess={setStudent} onNavigateLogin={() => setMode('login')} />
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 

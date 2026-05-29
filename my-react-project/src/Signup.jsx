@@ -70,14 +70,18 @@ export default function Signup({ onAuthSuccess, onNavigateLogin }) {
   }
 
   return (
-    <div className="signupPage">
-      <div className="signupCard" role="main" aria-label="Sign up">
-        <h1 className="signupTitle">Create account</h1>
-        <p className="signupSubtitle">Join us in seconds</p>
+    <div className="signupCard" role="main" aria-label="Sign up">
+      <h1 className="signupTitle">Create Account</h1>
+      <p className="signupSubtitle">Begin your placement journey in seconds</p>
 
-        <form className="signupForm" onSubmit={onSubmit} noValidate>
-          <label className="field">
-            <span className="fieldLabel">Name</span>
+      <form className="signupForm" onSubmit={onSubmit} noValidate>
+        <div className="field">
+          <span className="fieldLabel">Name</span>
+          <div className="inputContainer">
+            <svg className="inputIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
             <input
               className="fieldInput"
               type="text"
@@ -87,10 +91,16 @@ export default function Signup({ onAuthSuccess, onNavigateLogin }) {
               autoComplete="name"
               disabled={loading}
             />
-          </label>
+          </div>
+        </div>
 
-          <label className="field">
-            <span className="fieldLabel">Email</span>
+        <div className="field">
+          <span className="fieldLabel">Email</span>
+          <div className="inputContainer">
+            <svg className="inputIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
             <input
               className="fieldInput"
               type="email"
@@ -100,10 +110,16 @@ export default function Signup({ onAuthSuccess, onNavigateLogin }) {
               autoComplete="email"
               disabled={loading}
             />
-          </label>
+          </div>
+        </div>
 
-          <label className="field">
-            <span className="fieldLabel">Password</span>
+        <div className="field">
+          <span className="fieldLabel">Password</span>
+          <div className="inputContainer">
+            <svg className="inputIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
             <input
               className="fieldInput"
               type="password"
@@ -113,10 +129,16 @@ export default function Signup({ onAuthSuccess, onNavigateLogin }) {
               autoComplete="new-password"
               disabled={loading}
             />
-          </label>
+          </div>
+        </div>
 
-          <label className="field">
-            <span className="fieldLabel">Confirm password</span>
+        <div className="field">
+          <span className="fieldLabel">Confirm password</span>
+          <div className="inputContainer">
+            <svg className="inputIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
             <input
               className="fieldInput"
               type="password"
@@ -126,32 +148,39 @@ export default function Signup({ onAuthSuccess, onNavigateLogin }) {
               autoComplete="new-password"
               disabled={loading}
             />
-          </label>
+          </div>
+        </div>
 
-          {error ? (
-            <div className="error" role="alert">
-              {error}
-            </div>
-          ) : null}
+        {error ? (
+          <div className="error" role="alert">
+            {error}
+          </div>
+        ) : null}
 
-          {serverMessage ? (
-            <div className="success" role="status">
-              {serverMessage}
-            </div>
-          ) : null}
+        {serverMessage ? (
+          <div className="success" role="status">
+            {serverMessage}
+          </div>
+        ) : null}
 
-          <button className="primaryBtn" type="submit" disabled={loading}>
-            {loading ? 'Creating...' : 'Sign up'}
+        <button className="primaryBtn" type="submit" disabled={loading}>
+          {loading ? (
+            <span className="btnLoaderWrapper">
+              <svg className="btnLoader" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                <circle cx="12" cy="12" r="10" strokeDasharray="40 10" />
+              </svg>
+              Creating...
+            </span>
+          ) : 'Sign up'}
+        </button>
+
+        <p className="finePrint">
+          Already have an account?{' '}
+          <button className="textButton" type="button" onClick={onNavigateLogin}>
+            Sign in
           </button>
-
-          <p className="finePrint">
-            Already have an account?{' '}
-            <button className="textButton" type="button" onClick={onNavigateLogin}>
-              Sign in
-            </button>
-          </p>
-        </form>
-      </div>
+        </p>
+      </form>
     </div>
   )
 }
